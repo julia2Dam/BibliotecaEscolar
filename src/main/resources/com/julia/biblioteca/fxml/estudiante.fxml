@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.julia.biblioteca.controladores.EstudianteController">
+    <top>
+        <HBox spacing="10" padding="10">
+            <Button text="Listar libros"/>
+            <Button text="Mis préstamos"/>
+            <Button text="Cerrar sesión"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="10" padding="10">
+            <TableView fx:id="tablaPrestamos" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="colLibro" text="Libro"/>
+                    <TableColumn fx:id="colFechaInicio" text="Fecha inicio"/>
+                    <TableColumn fx:id="colFechaFin" text="Fecha fin"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="10">
+                <Button text="Devolver" onAction="#devolverPrestamo"/>
+                <Button text="Prorrogar" onAction="#prorrogarPrestamo"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

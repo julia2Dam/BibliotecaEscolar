@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.julia.biblioteca.controladores.AdminController">
+    <top>
+        <HBox spacing="10" padding="10">
+            <Button text="Añadir libro"/>
+            <Button text="Editar libro"/>
+            <Button text="Listar libros"/>
+            <Button text="Listar préstamos"/>
+            <Button text="Listar reservas"/>
+            <Button text="Cerrar sesión"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="10" padding="10">
+            <HBox spacing="5">
+                <TextField fx:id="txtFiltroGenero" promptText="Filtrar por género"/>
+                <Button text="Filtrar" onAction="#listarLibros"/>
+            </HBox>
+
+            <TableView fx:id="tablaLibros" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="colTitulo" text="Título"/>
+                    <TableColumn fx:id="colAutor" text="Autor"/>
+                    <TableColumn fx:id="colGenero" text="Género"/>
+                    <TableColumn fx:id="colFecha" text="Fecha"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

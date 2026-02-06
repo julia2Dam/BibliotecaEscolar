@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.julia.biblioteca.controladores.LoginController" prefWidth="400" prefHeight="250">
+    <Label layoutX="50" layoutY="30" text="Usuario:"/>
+    <TextField fx:id="txtUsuario" layoutX="150" layoutY="25" prefWidth="200"/>
+    
+    <Label layoutX="50" layoutY="80" text="Contraseña:"/>
+    <PasswordField fx:id="txtPassword" layoutX="150" layoutY="75" prefWidth="200"/>
+    
+    <Button fx:id="btnLogin" layoutX="150" layoutY="130" text="Iniciar sesión" onAction="#login"/>
+    <Label fx:id="lblError" layoutX="150" layoutY="180" textFill="red"/>
+</AnchorPane>

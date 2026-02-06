@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.julia.biblioteca.controladores.LibroFormController" spacing="10" padding="10">
+    <Label text="Título"/>
+    <TextField fx:id="txtTitulo"/>
+
+    <Label text="Autor"/>
+    <TextField fx:id="txtAutor"/>
+
+    <Label text="Género"/>
+    <TextField fx:id="txtGenero"/>
+
+    <Label text="ISBN"/>
+    <TextField fx:id="txtISBN"/>
+
+    <Label text="Fecha publicación (YYYY-MM-DD)"/>
+    <TextField fx:id="txtFechaPublicacion"/>
+
+    <HBox spacing="10">
+        <Button text="Cargar imagen" fx:id="btnCargarImagen" onAction="#cargarImagen"/>
+        <ImageView fx:id="imgPortada" fitHeight="100" fitWidth="80"/>
+    </HBox>
+
+    <Button text="Cargar PDF" fx:id="btnCargarPDF" onAction="#cargarPDF"/>
+    <Button text="Guardar" fx:id="btnGuardar" onAction="#guardarLibro"/>
+</VBox
