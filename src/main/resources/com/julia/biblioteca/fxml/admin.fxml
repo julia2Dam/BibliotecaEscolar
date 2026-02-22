@@ -3,34 +3,70 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
 
-<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.julia.biblioteca.controladores.AdminController">
+<BorderPane prefHeight="500.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.julia.biblioteca.controladores.AdminController">
+    
     <top>
-        <HBox spacing="10" padding="10">
-            <Button text="Añadir libro"/>
-            <Button text="Editar libro"/>
-            <Button text="Listar libros"/>
-            <Button text="Listar préstamos"/>
-            <Button text="Listar reservas"/>
-            <Button text="Cerrar sesión"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="10" right="15" bottom="10" left="15" />
+            </padding>
+            <children>
+                <Label text="ADMINISTRACIÓN">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                </Label>
+                <Separator orientation="VERTICAL" />
+                <Button onAction="#mostrarTodo" text="Inventario" />
+                <Button onAction="#mostrarPrestados" text="Préstamos" />
+                <Button onAction="#mostrarDisponibles" text="Reservas" />
+            </children>
         </HBox>
     </top>
 
     <center>
-        <VBox spacing="10" padding="10">
-            <HBox spacing="5">
-                <TextField fx:id="txtFiltroGenero" promptText="Filtrar por género"/>
-                <Button text="Filtrar" onAction="#listarLibros"/>
-            </HBox>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="20" bottom="10" left="20" />
+            </padding>
+            <children>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <children>
+                        <Label text="Filtrar género:" />
+                        <TextField fx:id="txtFiltroGenero" promptText="Buscar..." onKeyReleased="#filtrarAlEscribir" />
+                        <Button onAction="#mostrarTodo" text="Limpiar" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblVistaActual" text="Vista: Libros" />
+                    </children>
+                </HBox>
 
-            <TableView fx:id="tablaLibros" prefHeight="300">
-                <columns>
-                    <TableColumn fx:id="colTitulo" text="Título"/>
-                    <TableColumn fx:id="colAutor" text="Autor"/>
-                    <TableColumn fx:id="colGenero" text="Género"/>
-                    <TableColumn fx:id="colFecha" text="Fecha"/>
-                </columns>
-            </TableView>
+                <TableView fx:id="tablaAdmin" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="col1" text="Dato 1" prefWidth="80.0" />
+                        <TableColumn fx:id="col2" text="Dato 2" prefWidth="300.0" />
+                        <TableColumn fx:id="col3" text="Dato 3" prefWidth="150.0" />
+                        <TableColumn fx:id="col4" text="Dato 4" prefWidth="150.0" />
+                    </columns>
+                </TableView>
+            </children>
         </VBox>
     </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <padding>
+                <Insets top="10" right="20" bottom="10" left="20" />
+            </padding>
+            <children>
+                <Button onAction="#accionAnadir" text="Nuevo Registro" style="-fx-base: #2ecc71;" />
+                <Button onAction="#accionEditar" text="Editar Selección" style="-fx-base: #f1c40f;" />
+                <Button onAction="#accionEliminar" text="Eliminar" style="-fx-base: #e74c3c; -fx-text-fill: white;" />
+                
+                <Region HBox.hgrow="ALWAYS" />
+                <Button onAction="#handleCerrarSesion" text="Cerrar Sesión" style="-fx-base: #95a5a6;" />
+            </children>
+        </HBox>
+    </bottom>
 </BorderPane>

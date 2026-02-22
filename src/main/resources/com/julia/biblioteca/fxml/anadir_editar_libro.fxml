@@ -4,28 +4,58 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
 
-<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.julia.biblioteca.controladores.LibroFormController" spacing="10" padding="10">
-    <Label text="Título"/>
-    <TextField fx:id="txtTitulo"/>
+<VBox spacing="15.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.julia.biblioteca.controladores.LibroFormController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <children>
+        <Label text="Formulario de Gestión">
+            <font>
+                <Font name="System Bold" size="18.0" />
+            </font>
+        </Label>
+        
+        <Separator />
 
-    <Label text="Autor"/>
-    <TextField fx:id="txtAutor"/>
+        <GridPane hgap="10.0" vgap="10.0">
+            <children>
+                <Label text="Campo 1 (Título):" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                <TextField fx:id="txtTitulo" GridPane.rowIndex="0" GridPane.columnIndex="1" />
 
-    <Label text="Género"/>
-    <TextField fx:id="txtGenero"/>
+                <Label text="Campo 2 (Autor):" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                <TextField fx:id="txtAutor" GridPane.rowIndex="1" GridPane.columnIndex="1" />
 
-    <Label text="ISBN"/>
-    <TextField fx:id="txtISBN"/>
+                <Label text="Campo 3 (Género):" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                <TextField fx:id="txtGenero" GridPane.rowIndex="2" GridPane.columnIndex="1" />
 
-    <Label text="Fecha publicación (YYYY-MM-DD)"/>
-    <TextField fx:id="txtFechaPublicacion"/>
+                <Label text="Campo 4 (ISBN/ID):" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                <TextField fx:id="txtISBN" GridPane.rowIndex="3" GridPane.columnIndex="1" />
 
-    <HBox spacing="10">
-        <Button text="Cargar imagen" fx:id="btnCargarImagen" onAction="#cargarImagen"/>
-        <ImageView fx:id="imgPortada" fitHeight="100" fitWidth="80"/>
-    </HBox>
+                <Label text="Campo 5 (Fecha):" GridPane.rowIndex="4" GridPane.columnIndex="0" />
+                <TextField fx:id="txtFechaPublicacion" promptText="AAAA-MM-DD" GridPane.rowIndex="4" GridPane.columnIndex="1" />
+            </children>
+        </GridPane>
 
-    <Button text="Cargar PDF" fx:id="btnCargarPDF" onAction="#cargarPDF"/>
-    <Button text="Guardar" fx:id="btnGuardar" onAction="#guardarLibro"/>
-</VBox
+        <Separator />
+
+        <HBox spacing="15.0" alignment="CENTER">
+            <children>
+                <VBox spacing="5.0" alignment="CENTER">
+                    <ImageView fx:id="imgPortada" fitHeight="100.0" fitWidth="80.0" pickOnBounds="true" preserveRatio="true" />
+                    <Button onAction="#handleCargarImagen" text="Imagen" />
+                </VBox>
+                
+                <Separator orientation="VERTICAL" />
+
+                <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Button fx:id="btnCargarPDF" maxWidth="Infinity" onAction="#handleCargarArchivo" text="Adjuntar Archivo" />
+                        <Button fx:id="btnGuardar" maxWidth="Infinity" onAction="#handleGuardar" prefHeight="40.0" style="-fx-base: #27ae60; -fx-text-fill: white;" text="CONFIRMAR Y GUARDAR" />
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </children>
+</VBox>

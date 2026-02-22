@@ -3,20 +3,19 @@ package com.julia.biblioteca.modelo;
 import java.time.LocalDate;
 
 public class Libro {
-
     private int id;
     private String isbn;
     private String titulo;
     private String autor;
     private String genero;
-    private LocalDate fechaPublicacion;  // LocalDate
-    private String resumenPdf;           // ruta PDF
-    private String portadaImg;           // ruta imagen
+    private LocalDate fechaPublicacion;
+    private String resumenPdf;
+    private String portadaImg;
     private boolean disponible;
 
-    public Libro() { }
+    public Libro() {}
 
-    public Libro(int id, String isbn, String titulo, String autor, String genero,
+    public Libro(int id, String isbn, String titulo, String autor, String genero, 
                  LocalDate fechaPublicacion, String resumenPdf, String portadaImg, boolean disponible) {
         this.id = id;
         this.isbn = isbn;
@@ -29,7 +28,14 @@ public class Libro {
         this.disponible = disponible;
     }
 
-    // Getters y setters
+
+    public String getEstadoTexto() {
+        if (this.disponible) {
+            return "Disponible";
+        } else {
+            return "Prestado";
+        }
+    }
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
     public String getIsbn() { return isbn; }
@@ -47,5 +53,11 @@ public class Libro {
     public String getPortadaImg() { return portadaImg; }
     public void setPortadaImg(String portadaImg) { this.portadaImg = portadaImg; }
     public boolean isDisponible() { return disponible; }
+    public boolean getDisponible() { return disponible; }
     public void setDisponible(boolean disponible) { this.disponible = disponible; }
+
+    @Override
+    public String toString() {
+        return titulo + " - " + autor;
+    }
 }

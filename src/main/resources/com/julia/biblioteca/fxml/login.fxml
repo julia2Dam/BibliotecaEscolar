@@ -1,15 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 
-<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.julia.biblioteca.controladores.LoginController" prefWidth="400" prefHeight="250">
-    <Label layoutX="50" layoutY="30" text="Usuario:"/>
-    <TextField fx:id="txtUsuario" layoutX="150" layoutY="25" prefWidth="200"/>
-    
-    <Label layoutX="50" layoutY="80" text="Contraseña:"/>
-    <PasswordField fx:id="txtPassword" layoutX="150" layoutY="75" prefWidth="200"/>
-    
-    <Button fx:id="btnLogin" layoutX="150" layoutY="130" text="Iniciar sesión" onAction="#login"/>
-    <Label fx:id="lblError" layoutX="150" layoutY="180" textFill="red"/>
-</AnchorPane>
+<VBox alignment="CENTER" prefHeight="450.0" prefWidth="350.0" spacing="15.0" style="-fx-background-color: #ECEFF1;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.julia.biblioteca.controladores.LoginController">
+    <padding>
+        <Insets bottom="30.0" left="40.0" right="40.0" top="30.0" />
+    </padding>
+    <children>
+    <ImageView fx:id="imgLogo" fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
+       <image>
+          <Image url="@logo.jpg" />
+       </image>
+    </ImageView>
+
+        <Label text="BIBLIOTECA" textFill="#263238">
+            <font>
+                <Font name="System Bold" size="20.0" />
+            </font>
+        </Label>
+        
+        <Separator prefWidth="200.0" />
+
+        <VBox spacing="5.0">
+            <Label text="Usuario" textFill="#455A64" />
+            <TextField fx:id="txtUsuario" style="-fx-border-color: #B0BEC5; -fx-background-radius: 3; -fx-border-radius: 3;" />
+        </VBox>
+
+        <VBox spacing="5.0">
+            <Label text="Contraseña" textFill="#455A64" />
+            <StackPane alignment="CENTER_LEFT">
+                <children>
+                    <PasswordField fx:id="txtPassword" style="-fx-border-color: #B0BEC5; -fx-background-radius: 3; -fx-border-radius: 3;" />
+                    <TextField fx:id="txtPasswordVisible" managed="false" style="-fx-border-color: #B0BEC5; -fx-background-radius: 3; -fx-border-radius: 3;" visible="false" />
+                </children>
+            </StackPane>
+            <CheckBox fx:id="chkMostrar" onAction="#manejarMostrarPassword" text="Ver contraseña" />
+        </VBox>
+
+        <Button fx:id="btnLogin" maxWidth="Infinity" onAction="#login" prefHeight="35.0" style="-fx-background-color: #455A64; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="ACCEDER">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Button>
+
+        <Label fx:id="lblError" alignment="CENTER" wrapText="true" textFill="#D32F2F">
+            <font>
+                <Font size="12.0" />
+            </font>
+        </Label>
+    </children>
+</VBox>
